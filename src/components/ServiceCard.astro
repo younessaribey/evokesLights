@@ -1,0 +1,24 @@
+---
+import type { LucideIcon } from 'lucide-react';
+
+interface Props {
+  icon: string;
+  title: string;
+  description: string;
+}
+
+const { icon, title, description } = Astro.props;
+---
+
+<div class="group relative overflow-hidden rounded-3xl p-8 glass hover:border-primary/50 transition-all duration-300 hover:scale-105">
+  <div class="absolute inset-0 gradient-purple-soft opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+  
+  <div class="relative z-10">
+    <div class="mb-6 inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary text-primary-foreground group-hover:scale-110 transition-transform duration-300">
+      <span class="text-3xl">{icon}</span>
+    </div>
+    
+    <h3 class="text-2xl font-bold mb-3">{title}</h3>
+    <p class="text-muted-foreground leading-relaxed">{description}</p>
+  </div>
+</div>
