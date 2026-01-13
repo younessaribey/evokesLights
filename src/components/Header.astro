@@ -1,0 +1,301 @@
+---
+const navLinks = [
+    { href: "/", label: "Home" },
+    { href: "/services", label: "Services" },
+    { href: "/pricing", label: "Pricing" },
+    { href: "/about", label: "About" },
+    { href: "/contact", label: "Contact" },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 py-4" id="header">
+    <div class="container">
+        <nav class="flex items-center justify-between">
+            <!-- Logo -->
+            <a
+                href="/"
+                class="flex items-center gap-3 group px-4 py-2 bg-white/90 backdrop-blur-md rounded-full shadow-lg"
+            >
+                <div
+                    class="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform"
+                >
+                    <svg
+                        class="w-6 h-6 text-white"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+                        <!-- Lightbulb icon -->
+                        <path
+                            d="M9 21h6M12 3a6 6 0 0 0-6 6c0 2.22 1.21 4.16 3 5.19V17a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-2.81c1.79-1.03 3-2.97 3-5.19a6 6 0 0 0-6-6z"
+                            fill="currentColor"></path>
+                    </svg>
+                </div>
+                <span class="text-xl font-bold text-primary hidden sm:block"
+                    >Evokes Light</span
+                >
+            </a>
+
+            <!-- Desktop Navigation Pills -->
+            <div class="hidden lg:flex items-center pill-nav-container">
+                <ul class="pill-list">
+                    {
+                        navLinks.map((link) => (
+                            <li>
+                                <a
+                                    href={link.href}
+                                    class={`pill ${currentPath === link.href ? "pill-active" : ""}`}
+                                    aria-label={link.label}
+                                >
+                                    <span class="pill-label">{link.label}</span>
+                                </a>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button
+                class="lg:hidden px-3 py-3 bg-white/90 backdrop-blur-md rounded-full shadow-lg mobile-menu-btn"
+                id="mobile-menu-btn"
+                aria-label="Toggle menu"
+            >
+                <div class="hamburger-container">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </div>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+        <div class="mobile-menu-inner">
+            <ul class="mobile-menu-list">
+                {
+                    navLinks.map((link) => (
+                        <li>
+                            <a
+                                href={link.href}
+                                class={`mobile-menu-link ${currentPath === link.href ? "mobile-menu-link-active" : ""}`}
+                            >
+                                {link.label}
+                            </a>
+                        </li>
+                    ))
+                }
+            </ul>
+        </div>
+    </div>
+</header>
+
+<style>
+    /* Header */
+    header {
+        transition: all 0.3s ease;
+    }
+
+    /* Navigation Pills Container */
+    .pill-nav-container {
+        background: #0a2f51;
+        border-radius: 9999px;
+        padding: 3px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .pill-list {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Individual Pills */
+    .pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 18px;
+        background: transparent;
+        color: #ffffff;
+        text-decoration: none;
+        border-radius: 9999px;
+        font-weight: 600;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .pill::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: #f7931e;
+        border-radius: 9999px;
+        transform: scale(0);
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 0;
+    }
+
+    .pill:hover::before {
+        transform: scale(1);
+    }
+
+    .pill-label {
+        position: relative;
+        z-index: 1;
+        transition: color 0.3s ease;
+    }
+
+    .pill:hover .pill-label {
+        color: #ffffff;
+    }
+
+    /* Active Pill */
+    .pill-active {
+        background: #f7931e;
+        color: #ffffff;
+    }
+
+    /* Mobile Menu Button */
+    .mobile-menu-btn {
+        position: relative;
+        border: none;
+        cursor: pointer;
+    }
+
+    .hamburger-container {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .hamburger-line {
+        width: 16px;
+        height: 2px;
+        background: #0a2f51;
+        border-radius: 1px;
+        transition: all 0.3s ease;
+        transform-origin: center;
+    }
+
+    .mobile-menu-btn.menu-open .hamburger-line:first-child {
+        transform: rotate(45deg) translateY(3px);
+    }
+
+    .mobile-menu-btn.menu-open .hamburger-line:last-child {
+        transform: rotate(-45deg) translateY(-3px);
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+        position: fixed;
+        top: 70px;
+        left: 1rem;
+        right: 1rem;
+        background: #0a2f51;
+        border-radius: 24px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        z-index: 60;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px) scale(0.95);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        transform-origin: top center;
+    }
+
+    .mobile-menu.open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0) scale(1);
+    }
+
+    .mobile-menu-inner {
+        padding: 3px;
+    }
+
+    .mobile-menu-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .mobile-menu-link {
+        display: block;
+        padding: 14px 18px;
+        color: #0a2f51;
+        background: #ffffff;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 600;
+        border-radius: 20px;
+        transition: all 0.2s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+    }
+
+    .mobile-menu-link:hover {
+        background: #f7931e;
+        color: #ffffff;
+        transform: translateX(4px);
+    }
+
+    .mobile-menu-link-active {
+        background: #0a2f51;
+        color: #ffffff;
+        border: 2px solid #ffffff;
+    }
+
+    @media (max-width: 1024px) {
+        .pill-nav-container {
+            display: none;
+        }
+    }
+</style>
+
+<script>
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+
+    mobileMenuBtn?.addEventListener("click", () => {
+        mobileMenu?.classList.toggle("open");
+        mobileMenuBtn.classList.toggle("menu-open");
+        document.body.style.overflow = mobileMenu?.classList.contains("open")
+            ? "hidden"
+            : "";
+    });
+
+    document.querySelectorAll("#mobile-menu a").forEach((link) => {
+        link.addEventListener("click", () => {
+            mobileMenu?.classList.remove("open");
+            mobileMenuBtn?.classList.remove("menu-open");
+            document.body.style.overflow = "";
+        });
+    });
+
+    document.addEventListener("click", (e) => {
+        const target = e.target as HTMLElement;
+        if (
+            mobileMenu?.classList.contains("open") &&
+            !mobileMenu.contains(target) &&
+            !mobileMenuBtn?.contains(target)
+        ) {
+            mobileMenu.classList.remove("open");
+            mobileMenuBtn?.classList.remove("menu-open");
+            document.body.style.overflow = "";
+        }
+    });
+</script>
