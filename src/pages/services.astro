@@ -1,10 +1,137 @@
 ---
 import PageLayout from "../layouts/PageLayout.astro";
+
+const automotiveServices = [
+    {
+        title: "ECU / MCU Programming",
+        desc: "Professional engine control unit and microcontroller programming for optimal vehicle performance and tuning.",
+        img: "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600&q=80",
+    },
+    {
+        title: "Car Key Coding",
+        desc: "Transponder key programming, remote key fob coding, and lost key replacement for all makes and models.",
+        img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80",
+    },
+    {
+        title: "Car Diagnostics",
+        desc: "Full OBD2 diagnostic scans, fault code reading and clearing, live data analysis for accurate fault finding.",
+        img: "https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=600&q=80",
+    },
+    {
+        title: "Cluster Repair",
+        desc: "Instrument cluster restoration, pixel repair, backlight replacement, and mileage correction.",
+        img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&q=80",
+    },
+    {
+        title: "Software Flashing",
+        desc: "ECU software updates, remapping, and DPF/EGR solutions for improved efficiency and power.",
+        img: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80",
+    },
+    {
+        title: "Immobilizer",
+        desc: "Immobilizer bypass, pin code extraction, and IMMO off solutions for all vehicle systems.",
+        img: "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=600&q=80",
+    },
+    {
+        title: "Module Repair",
+        desc: "BCM, ABS, airbag, and other control module diagnostics and repair or replacement.",
+        img: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&q=80",
+    },
+    {
+        title: "Android Screen Upgrade",
+        desc: "Factory head unit replacement with modern Android touchscreen infotainment systems.",
+        img: "https://images.unsplash.com/photo-1601362840469-51e4d8d58785?w=600&q=80",
+    },
+    {
+        title: "Parking Sensors",
+        desc: "Front and rear parking sensor installation with display or audio alerts for all vehicles.",
+        img: "https://images.unsplash.com/photo-1590362891991-f776e747a588?w=600&q=80",
+    },
+];
+
+const securityServices = [
+    {
+        title: "CCTV Install",
+        desc: "HD and 4K CCTV camera systems for homes and businesses with remote viewing and recording.",
+        img: "https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=600&q=80",
+    },
+    {
+        title: "Car Alarm Install",
+        desc: "Advanced car alarm systems with immobilizer, remote start, and smartphone notifications.",
+        img: "https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=600&q=80",
+    },
+    {
+        title: "Access Control",
+        desc: "Keypad, card reader, and biometric access control systems for secure entry management.",
+        img: "https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=600&q=80",
+    },
+    {
+        title: "GPS Tracker",
+        desc: "Real-time GPS vehicle and asset tracking with live map monitoring and history reporting.",
+        img: "https://images.unsplash.com/photo-1476357471311-43c0db9fb2b4?w=600&q=80",
+    },
+];
+
+const webServices = [
+    {
+        title: "Website Design & Development",
+        desc: "Custom-built websites that captivate your audience and drive results. Responsive, modern designs tailored to your brand identity.",
+        img: "https://images.unsplash.com/photo-1547658719-da2b51169166?w=600&q=80",
+    },
+    {
+        title: "Custom Graphics Package",
+        desc: "Professional mastheads and graphics that establish your brand identity and make lasting impressions on visitors.",
+        img: "https://images.unsplash.com/photo-1626785774573-4b799315345d?w=600&q=80",
+    },
+    {
+        title: "Installation & Deployment",
+        desc: "Seamless installation on your chosen hosting with optimal performance configuration and security setup.",
+        img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&q=80",
+    },
+    {
+        title: "Search Engine Publicity",
+        desc: "Strategic publicity to major search engines for maximum visibility and organic traffic growth.",
+        img: "https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?w=600&q=80",
+    },
+    {
+        title: "Expert Consultation",
+        desc: "Personalised guidance on Internet strategy and content management to maximise your online success.",
+        img: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&q=80",
+    },
+    {
+        title: "Maintenance & Support",
+        desc: "Six months of updates and maintenance included to keep your site running smoothly and securely.",
+        img: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=600&q=80",
+    },
+];
+
+const electronicsServices = [
+    {
+        title: "DVR Install",
+        desc: "Digital video recorder setup for CCTV systems with scheduled recording and remote access.",
+        img: "https://images.unsplash.com/photo-1555664424-778a1e5e1b48?w=600&q=80",
+    },
+    {
+        title: "Electronics Repair",
+        desc: "Component-level repair of PCBs, power supplies, and electronic modules across all devices.",
+        img: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80",
+    },
+    {
+        title: "System Setup",
+        desc: "Full system configuration, networking, and integration for home and commercial electronics.",
+        img: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=600&q=80",
+    },
+    {
+        title: "Module Coding",
+        desc: "Programming and coding of electronic control modules for seamless vehicle and device integration.",
+        img: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&q=80",
+    },
+];
 ---
 
 <PageLayout
     title="Our Services | Evokes Light"
-    description="Comprehensive web development services tailored to elevate your business. From design to deployment, we've got you covered."
+    description="Professional automotive, security, and electronics services — ECU programming, CCTV, GPS tracking, and more."
 >
     <!-- Hero Section -->
     <section class="section section-dark relative overflow-hidden">
@@ -28,217 +155,315 @@ import PageLayout from "../layouts/PageLayout.astro";
                 Our Services
             </h1>
             <p class="text-white/70 max-w-2xl mx-auto text-lg">
-                We provide end-to-end web solutions designed to help your
-                business thrive in the digital landscape.
+                Expert automotive, security & electronics solutions — from ECU
+                programming and key coding to CCTV installation and module
+                repair.
             </p>
+            <!-- Category Jump Links -->
+            <div class="flex flex-wrap justify-center gap-3 mt-8">
+                <a href="#automotive" class="category-pill">🚗 Automotive</a>
+                <a href="#security" class="category-pill">🔒 Security</a>
+                <a href="#electronics" class="category-pill">⚡ Electronics</a>
+                <a href="#web" class="category-pill">🌐 Web & Digital</a>
+            </div>
         </div>
     </section>
 
-    <!-- Services Grid -->
-    <section class="section">
+    <!-- ── AUTOMOTIVE ─────────────────────────────────── -->
+    <section id="automotive" class="section">
         <div class="container">
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Service 1 -->
-                <div class="card group h-full">
-                    <div
-                        class="w-14 h-14 bg-gradient-to-br from-primary to-primary-light rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform"
-                    >
-                        <span class="text-2xl">🎨</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-dark mb-3">
-                        Website Design & Development
-                    </h3>
-                    <p class="text-gray-600 mb-4">
-                        Custom-built websites that captivate your audience and
-                        drive results. We create responsive, modern designs
-                        tailored to your brand identity.
+            <div class="category-header">
+                <div class="category-icon automotive-icon">🚗</div>
+                <div>
+                    <h2 class="text-3xl font-bold text-dark">Automotive</h2>
+                    <p class="text-gray-500 mt-1">
+                        Advanced vehicle programming, diagnostics & upgrades
                     </p>
-                    <ul class="space-y-2 text-sm text-gray-600">
-                        <li class="flex items-center gap-2">
-                            <span class="text-accent">✓</span> Responsive design for
-                            all devices
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <span class="text-accent">✓</span> Modern UI/UX best practices
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <span class="text-accent">✓</span> Fast loading speeds
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <span class="text-accent">✓</span> Cross-browser compatibility
-                        </li>
-                    </ul>
                 </div>
+            </div>
+            <div class="services-grid">
+                {
+                    automotiveServices.map((s) => (
+                        <div class="service-card group">
+                            <div class="service-img-wrap">
+                                <img
+                                    src={s.img}
+                                    alt={s.title}
+                                    class="service-img"
+                                    loading="lazy"
+                                />
+                                <div class="service-img-overlay" />
+                            </div>
+                            <div class="service-body">
+                                <h3 class="service-title">{s.title}</h3>
+                                <p class="service-desc">{s.desc}</p>
+                            </div>
+                        </div>
+                    ))
+                }
+            </div>
+        </div>
+    </section>
 
-                <!-- Service 2 -->
-                <div class="card group h-full">
-                    <div
-                        class="w-14 h-14 bg-gradient-to-br from-secondary to-secondary-light rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform"
-                    >
-                        <span class="text-2xl">✨</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-dark mb-3">
-                        Custom Graphics Package
-                    </h3>
-                    <p class="text-gray-600 mb-4">
-                        Professional mastheads and graphics that establish your
-                        brand identity and make lasting impressions on your
-                        visitors.
+    <!-- ── SECURITY ───────────────────────────────────── -->
+    <section id="security" class="section section-gray">
+        <div class="container">
+            <div class="category-header">
+                <div class="category-icon security-icon">🔒</div>
+                <div>
+                    <h2 class="text-3xl font-bold text-dark">Security</h2>
+                    <p class="text-gray-500 mt-1">
+                        Protecting your vehicles, property & assets
                     </p>
-                    <ul class="space-y-2 text-sm text-gray-600">
-                        <li class="flex items-center gap-2">
-                            <span class="text-accent">✓</span> Logo design & branding
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <span class="text-accent">✓</span> Custom illustrations
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <span class="text-accent">✓</span> Social media graphics
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <span class="text-accent">✓</span> Marketing materials
-                        </li>
-                    </ul>
                 </div>
+            </div>
+            <div class="services-grid">
+                {
+                    securityServices.map((s) => (
+                        <div class="service-card group">
+                            <div class="service-img-wrap">
+                                <img
+                                    src={s.img}
+                                    alt={s.title}
+                                    class="service-img"
+                                    loading="lazy"
+                                />
+                                <div class="service-img-overlay" />
+                            </div>
+                            <div class="service-body">
+                                <h3 class="service-title">{s.title}</h3>
+                                <p class="service-desc">{s.desc}</p>
+                            </div>
+                        </div>
+                    ))
+                }
+            </div>
+        </div>
+    </section>
 
-                <!-- Service 3 -->
-                <div class="card group h-full">
-                    <div
-                        class="w-14 h-14 bg-gradient-to-br from-accent to-accent-light rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform"
-                    >
-                        <span class="text-2xl">🚀</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-dark mb-3">
-                        Installation & Deployment
-                    </h3>
-                    <p class="text-gray-600 mb-4">
-                        Seamless installation on your chosen hosting with
-                        optimal performance configuration and security setup.
+    <!-- ── ELECTRONICS ────────────────────────────────── -->
+    <section id="electronics" class="section">
+        <div class="container">
+            <div class="category-header">
+                <div class="category-icon electronics-icon">⚡</div>
+                <div>
+                    <h2 class="text-3xl font-bold text-dark">Electronics</h2>
+                    <p class="text-gray-500 mt-1">
+                        Installation, repair & coding of electronic systems
                     </p>
-                    <ul class="space-y-2 text-sm text-gray-600">
-                        <li class="flex items-center gap-2">
-                            <span class="text-accent">✓</span> Hosting setup & configuration
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <span class="text-accent">✓</span> SSL certificate installation
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <span class="text-accent">✓</span> Performance optimization
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <span class="text-accent">✓</span> Security hardening
-                        </li>
-                    </ul>
                 </div>
+            </div>
+            <div class="services-grid">
+                {
+                    electronicsServices.map((s) => (
+                        <div class="service-card group">
+                            <div class="service-img-wrap">
+                                <img
+                                    src={s.img}
+                                    alt={s.title}
+                                    class="service-img"
+                                    loading="lazy"
+                                />
+                                <div class="service-img-overlay" />
+                            </div>
+                            <div class="service-body">
+                                <h3 class="service-title">{s.title}</h3>
+                                <p class="service-desc">{s.desc}</p>
+                            </div>
+                        </div>
+                    ))
+                }
+            </div>
+        </div>
+    </section>
 
-                <!-- Service 4 -->
-                <div class="card group h-full">
-                    <div
-                        class="w-14 h-14 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform"
-                    >
-                        <span class="text-2xl">🔍</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-dark mb-3">
-                        Search Engine Publicity
-                    </h3>
-                    <p class="text-gray-600 mb-4">
-                        Strategic publicity to major search engines for maximum
-                        visibility and organic traffic growth.
+    <!-- ── WEB & DIGITAL ──────────────────────────────── -->
+    <section id="web" class="section section-gray">
+        <div class="container">
+            <div class="category-header">
+                <div class="category-icon web-icon">🌐</div>
+                <div>
+                    <h2 class="text-3xl font-bold text-dark">Web & Digital</h2>
+                    <p class="text-gray-500 mt-1">
+                        Design, development & ongoing digital support
                     </p>
-                    <ul class="space-y-2 text-sm text-gray-600">
-                        <li class="flex items-center gap-2">
-                            <span class="text-accent">✓</span> Google Search Console
-                            setup
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <span class="text-accent">✓</span> Sitemap submission
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <span class="text-accent">✓</span> Meta tags optimization
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <span class="text-accent">✓</span> Local SEO setup
-                        </li>
-                    </ul>
                 </div>
-
-                <!-- Service 5 -->
-                <div class="card group h-full">
-                    <div
-                        class="w-14 h-14 bg-gradient-to-br from-secondary to-accent rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform"
-                    >
-                        <span class="text-2xl">💡</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-dark mb-3">
-                        Expert Consultation
-                    </h3>
-                    <p class="text-gray-600 mb-4">
-                        Personalized guidance on Internet strategy and content
-                        management to maximize your online success.
-                    </p>
-                    <ul class="space-y-2 text-sm text-gray-600">
-                        <li class="flex items-center gap-2">
-                            <span class="text-accent">✓</span> Digital strategy planning
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <span class="text-accent">✓</span> Content strategy advice
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <span class="text-accent">✓</span> Technology recommendations
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <span class="text-accent">✓</span> Growth planning
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Service 6 -->
-                <div class="card group h-full">
-                    <div
-                        class="w-14 h-14 bg-gradient-to-br from-accent to-primary rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform"
-                    >
-                        <span class="text-2xl">🛠️</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-dark mb-3">
-                        Maintenance & Support
-                    </h3>
-                    <p class="text-gray-600 mb-4">
-                        Six months of updates and maintenance included to keep
-                        your site running smoothly and securely.
-                    </p>
-                    <ul class="space-y-2 text-sm text-gray-600">
-                        <li class="flex items-center gap-2">
-                            <span class="text-accent">✓</span> Regular updates & patches
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <span class="text-accent">✓</span> Security monitoring
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <span class="text-accent">✓</span> Backup management
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <span class="text-accent">✓</span> Priority support
-                        </li>
-                    </ul>
-                </div>
+            </div>
+            <div class="services-grid">
+                {
+                    webServices.map((s) => (
+                        <div class="service-card group">
+                            <div class="service-img-wrap">
+                                <img
+                                    src={s.img}
+                                    alt={s.title}
+                                    class="service-img"
+                                    loading="lazy"
+                                />
+                                <div class="service-img-overlay" />
+                            </div>
+                            <div class="service-body">
+                                <h3 class="service-title">{s.title}</h3>
+                                <p class="service-desc">{s.desc}</p>
+                            </div>
+                        </div>
+                    ))
+                }
             </div>
         </div>
     </section>
 
     <!-- CTA Section -->
-    <section class="section section-gray">
+    <section class="section section-dark">
         <div class="container text-center">
-            <h2 class="text-3xl md:text-4xl font-bold text-dark mb-6">
-                Ready to Get Started?
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+                Ready to Book a Service?
             </h2>
-            <p class="text-gray-600 max-w-2xl mx-auto mb-8">
-                Let's discuss your project and create something amazing
-                together.
+            <p class="text-white/70 max-w-2xl mx-auto mb-8">
+                Get in touch today and let us handle your automotive, security
+                or electronics needs with expert precision.
             </p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="/contact" class="btn btn-primary"> Get a Quote </a>
-                <a href="/pricing" class="btn btn-outline"> View Pricing </a>
+                <a href="/contact" class="btn btn-primary">Get a Quote</a>
+                <a href="/pricing" class="btn btn-outline-white">View Pricing</a>
             </div>
         </div>
     </section>
 </PageLayout>
+
+<style>
+    /* Category jump pills in hero */
+    .category-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 20px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        color: #ffffff;
+        border-radius: 9999px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.25s ease;
+        backdrop-filter: blur(4px);
+    }
+    .category-pill:hover {
+        background: #f7931e;
+        border-color: #f7931e;
+    }
+
+    /* Category heading row */
+    .category-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 2.5rem;
+        padding-bottom: 1.25rem;
+        border-bottom: 2px solid #e5e7eb;
+    }
+    .category-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.75rem;
+        flex-shrink: 0;
+    }
+    .automotive-icon { background: linear-gradient(135deg, #0a2f51, #1a5580); }
+    .security-icon   { background: linear-gradient(135deg, #f7931e, #e07810); }
+    .electronics-icon{ background: linear-gradient(135deg, #0e7490, #0891b2); }
+    .web-icon         { background: linear-gradient(135deg, #7c3aed, #a855f7); }
+
+    /* Services grid */
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 1.5rem;
+    }
+
+    /* Service card */
+    .service-card {
+        background: #ffffff;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        display: flex;
+        flex-direction: column;
+    }
+    .service-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.13);
+    }
+
+    /* Image area */
+    .service-img-wrap {
+        position: relative;
+        height: 180px;
+        overflow: hidden;
+    }
+    .service-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+    .service-card:hover .service-img {
+        transform: scale(1.07);
+    }
+    .service-img-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(10,47,81,0.55) 0%, transparent 60%);
+    }
+
+    /* Card body */
+    .service-body {
+        padding: 1.1rem 1.25rem 1.35rem;
+        flex: 1;
+    }
+    .service-title {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #0a2f51;
+        margin-bottom: 0.4rem;
+    }
+    .service-desc {
+        font-size: 0.85rem;
+        color: #6b7280;
+        line-height: 1.55;
+    }
+
+    /* White outline button for dark CTA section */
+    .btn-outline-white {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.75rem 2rem;
+        border: 2px solid rgba(255,255,255,0.6);
+        color: #ffffff;
+        border-radius: 9999px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.25s ease;
+    }
+    .btn-outline-white:hover {
+        background: rgba(255,255,255,0.15);
+        border-color: #ffffff;
+    }
+
+    @media (max-width: 640px) {
+        .services-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+        .service-img-wrap { height: 140px; }
+    }
+    @media (max-width: 400px) {
+        .services-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
